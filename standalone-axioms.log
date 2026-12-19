@@ -1,0 +1,17 @@
+'finitePhotonBSPADEAdvantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicsCommons.PC001422.bin_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicsCommons.PC001422.centroid_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicsCommons.PC001422.uniform_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicsCommons.PC001422.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicsCommons.PC001422.direct_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem finitePhotonBSPADEAdvantage : (∀ (transmission : ↑(Set.Icc 0 1)),
+    1 / 2 ≤ ↑transmission →
+      ∃ estimate,
+        ∀ centroid ∈ centroidField,
+          ∀ separation ∈ separationInterval,
+            ∀ (offset : ℝ),
+              |offset| ≤ 1 / 500 →
+                adaptiveMSE estimate transmission centroid separation offset ≤ 10 * quantumBenchmark) ∧
+  ∀ (estimate : Positions incidentPhotons → ℝ),
+    Measurable estimate → ∃ separation ∈ separationInterval, 25 * quantumBenchmark < directMSE estimate 0 separation :=
+⟨fun η he => Exists.intro (detector η) fun c a s hs δ hd => adaptive_upper η he c s δ hs hd, direct_lower⟩
